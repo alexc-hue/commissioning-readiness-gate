@@ -4,6 +4,17 @@ All notable changes to this project are recorded here. The format follows
 [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and version numbers
 follow [Semantic Versioning](https://semver.org/).
 
+## [1.1.2] - 2026-12-10
+
+Documentation release: comments and docstrings only. The code's behaviour and every output are
+unchanged.
+
+### Changed
+
+- `apply_chrome()`'s docstring no longer says it sets gridlines, and the `chart_style.py` header no
+  longer gives an out-of-date repo count. The chart core test pins the new fingerprint.
+- The benchmark's description no longer claims fixed random seeds; it uses no randomness.
+
 ## [1.1.1] - 2026-11-12
 
 Maintenance release. The tool's output is unchanged.
@@ -49,6 +60,7 @@ First release. Gives each data hall a ready / conditional / not-ready verdict, w
 - `assets/report.md` and `assets/readiness_matrix.png` outputs.
 - Tests for each rule, the loaders and adapter, and a check that the README's Result block and the committed report match the code. ruff linting, CI on Python 3.11 and 3.12, LF line endings via `.gitattributes`.
 
+[1.1.2]: https://github.com/alexc-hue/commissioning-readiness-gate/compare/v1.1.1...v1.1.2
 [1.1.1]: https://github.com/alexc-hue/commissioning-readiness-gate/compare/v1.1.0...v1.1.1
 [1.1.0]: https://github.com/alexc-hue/commissioning-readiness-gate/compare/v1.0.0...v1.1.0
 [1.0.0]: https://github.com/alexc-hue/commissioning-readiness-gate/releases/tag/v1.0.0

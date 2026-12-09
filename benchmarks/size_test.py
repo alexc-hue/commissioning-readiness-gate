@@ -1,9 +1,10 @@
 """Size test for commissioning-readiness-gate: run by hand, not part of CI or the test suite.
 
-Builds the three sample halls repeated and renumbered (7 devices, 4 racks and about 24 commissioning records per hall) at each size, runs `gate.py` end to end on it in a fresh
-Python process, and prints the wall time and peak memory. Everything runs in
-a temporary copy of the repo, so assets/ and data/ here are never touched.
-Inputs are generated with fixed seeds: the same size always gives the same
+Builds the three sample halls repeated and renumbered (7 devices, 4 racks and
+about 24 commissioning records per hall) at each size, runs `gate.py` end to
+end on it in a fresh Python process, and prints the wall time and peak memory.
+Everything runs in a temporary copy of the repo, so assets/ and data/ here are
+never touched. Nothing is randomised: the same size always gives the same
 files.
 
     python benchmarks/size_test.py

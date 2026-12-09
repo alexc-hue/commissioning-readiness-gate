@@ -23,7 +23,7 @@ NOT_STARTED = "#e1e0d9"
 
 
 def apply_chrome(fig, axes) -> None:
-    """Apply the standardized chart chrome (background, ink, gridlines) to a figure."""
+    """Apply the standardized chart chrome (background and ink colors) to a figure."""
     fig.patch.set_facecolor(CHART_BG)
     if hasattr(axes, "flatten"):
         axes = axes.flatten().tolist()
