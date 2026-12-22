@@ -4,6 +4,14 @@ All notable changes to this project are recorded here. The format follows
 [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and version numbers
 follow [Semantic Versioning](https://semver.org/).
 
+## [1.1.3] - 2026-12-22
+
+Documentation release: README wording only. No code or output changed.
+
+### Changed
+
+- "Where this comes from" now describes the background as industrial automation systems.
+
 ## [1.1.2] - 2026-12-10
 
 Documentation release: comments and docstrings only. The code's behaviour and every output are
@@ -60,6 +68,7 @@ First release. Gives each data hall a ready / conditional / not-ready verdict, w
 - `assets/report.md` and `assets/readiness_matrix.png` outputs.
 - Tests for each rule, the loaders and adapter, and a check that the README's Result block and the committed report match the code. ruff linting, CI on Python 3.11 and 3.12, LF line endings via `.gitattributes`.
 
+[1.1.3]: https://github.com/alexc-hue/commissioning-readiness-gate/compare/v1.1.2...v1.1.3
 [1.1.2]: https://github.com/alexc-hue/commissioning-readiness-gate/compare/v1.1.1...v1.1.2
 [1.1.1]: https://github.com/alexc-hue/commissioning-readiness-gate/compare/v1.1.0...v1.1.1
 [1.1.0]: https://github.com/alexc-hue/commissioning-readiness-gate/compare/v1.0.0...v1.1.0

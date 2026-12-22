@@ -28,11 +28,11 @@ delivery, on synthetic data:
 
 ## Where this comes from
 
-My delivery work has been automation systems on offshore drilling
-programmes, where FAT, SAT and release gates decided when a system was
-allowed to move to the next stage. I haven't commissioned a data center. This repo
-takes that gate discipline and applies it to the L1 to L5 commissioning
-sequence data halls use, as practice.
+My delivery work has been on industrial automation systems, where FAT, SAT
+and release gates decided when a system was allowed to move to the next
+stage. I haven't commissioned a data center. This repo takes that gate
+discipline and applies it to the L1 to L5 commissioning sequence data halls
+use, as practice.
 
 ## What this is not
 
