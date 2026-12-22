@@ -52,7 +52,7 @@ def main(argv: list[str] | None = None) -> list:
         devices = inp.load_netbox_devices_csv(os.path.join(DATA_DIR, "netbox", "devices.csv"))
         racks = inp.load_netbox_racks_csv(os.path.join(DATA_DIR, "netbox", "racks.csv"))
 
-    inputs = inp.load_records(DATA_DIR, devices, racks)
+    inputs = inp.load_records(DATA_DIR, devices, racks, levels)
     results = evaluate_site(inputs, levels, settings)
 
     os.makedirs(ASSETS_DIR, exist_ok=True)

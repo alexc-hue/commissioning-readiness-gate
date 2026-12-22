@@ -18,7 +18,11 @@ Rules, each producing reasons with an effect:
   in the hall, by category.
 - CAPACITY (blocks): from the energisation level onward, the hall's design
   IT load (sum of its racks) has to be at or below both provisioned power
-  and provisioned cooling. A plain comparison of recorded values.
+  and provisioned cooling, and every rack needs a recorded design load. A
+  plain comparison of recorded values.
+
+The rules compare text exactly. src/inputs.py has already put every value in
+one spelling and stopped on any it doesn't know.
 
 Verdict: any blocking reason gives not-ready; otherwise any conditional
 reason gives conditional; otherwise ready.
@@ -166,15 +170,22 @@ def evaluate_hall(hall: str, inputs: Inputs, levels: Levels, settings: dict) -> 
 
     # CAPACITY
     hall_racks = inputs.racks[inputs.racks["hall"] == hall]
-    design_kw = float(
-        inputs.rack_load[inputs.rack_load["rack_id"].isin(hall_racks["rack_id"])]["design_it_kw"].sum()
-    )
+    loads = inputs.rack_load[inputs.rack_load["rack_id"].isin(hall_racks["rack_id"])]
+    design_kw = float(loads["design_it_kw"].sum())
     if levels.index(target) >= levels.index(levels.energisation_level):
         cap = inputs.capacity[inputs.capacity["hall"] == hall]
         if cap.empty:
             reasons.append(Reason("CAPACITY", BLOCKS, "no provisioned power/cooling recorded"))
         else:
             cap = cap.iloc[0]
+            # A rack with no recorded load isn't a rack with no load.
+            unknown = hall_racks[~hall_racks["rack_id"].isin(loads["rack_id"])]["name"]
+            if len(unknown):
+                noun = "rack" if len(unknown) == 1 else "racks"
+                reasons.append(Reason(
+                    "CAPACITY", BLOCKS,
+                    f"no design load recorded for {len(unknown)} {noun} ({', '.join(unknown)})",
+                ))
             exceeded = False
             for label, col in (("power", "provisioned_power_kw"), ("cooling", "provisioned_cooling_kw")):
                 if design_kw > cap[col]:
@@ -183,7 +194,7 @@ def evaluate_hall(hall: str, inputs: Inputs, levels: Levels, settings: dict) -> 
                         "CAPACITY", BLOCKS,
                         f"design IT load {design_kw:.0f} kW exceeds provisioned {label} {cap[col]:.0f} kW",
                     ))
-            if not exceeded:
+            if not exceeded and unknown.empty:
                 reasons.append(Reason(
                     "CAPACITY", INFO,
                     f"design IT load {design_kw:.0f} kW within provisioned power "

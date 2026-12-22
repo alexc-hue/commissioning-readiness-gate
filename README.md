@@ -67,7 +67,7 @@ check the hall against that target:
 | PUNCH_A | blocks | Open category A punch items in the hall. |
 | PUNCH_B | conditional | Open category B items: must close before handover, don't stop the next level. |
 | PUNCH_C | info | Open category C items, reported only. |
-| CAPACITY | blocks | From the energisation level (L3) onward: the hall's design IT load, summed from its racks, above provisioned power or provisioned cooling. |
+| CAPACITY | blocks | From the energisation level (L3) onward: the hall's design IT load, summed from its racks, above provisioned power or provisioned cooling. Also a rack with no recorded design load. |
 
 Any blocking reason gives not-ready, otherwise any conditional reason gives
 conditional, otherwise ready.
@@ -194,6 +194,13 @@ Inputs, all keyed to NetBox IDs:
   `data/rack_design_load.csv`, `data/hall_gates.csv`, `data/waivers.csv`.
 - `config/levels.yaml` (levels and their order), `config/gate.yaml`
   (status date, site, waivers on or off).
+
+Status is `open` or `closed`, for commissioning records and punch items (a
+blank commissioning status counts as open). Punch category is `A`, `B` or
+`C`. Capital letters and extra spaces don't matter. Any other value stops the
+run, and so does a hall, level or ID the tool can't match, because a row it
+skipped could let a hall pass. The error names the file, the value and the
+line.
 
 To read devices and racks from a live NetBox instead of the export, install
 pynetbox and point the tool at it (read-only; the token comes from the

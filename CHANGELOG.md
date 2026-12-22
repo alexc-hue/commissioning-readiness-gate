@@ -4,6 +4,33 @@ All notable changes to this project are recorded here. The format follows
 [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and version numbers
 follow [Semantic Versioning](https://semver.org/).
 
+## [1.2.0] - 2026-12-23
+
+A hall could show READY with a blocking punch item open. The sample verdicts, report and chart are
+unchanged. Input files with values the tool doesn't know now stop the run, so some files that used to
+load will need correcting.
+
+### Fixed
+
+- The rules compared text exactly and skipped any row that didn't match. An open category A punch item
+  typed "Open", "a" or with a space after the hall name was ignored, and its hall stayed READY. Halls,
+  levels, statuses and categories are now read without regard to case or outer spaces, in every file.
+- A value the tool doesn't know stops the run with the file, line and value: a punch status such as "in
+  progress", a category other than A, B or C, or a hall, level or ID that doesn't match.
+- A device with no Location in NetBox dropped out of its hall, along with its commissioning records. A
+  record or punch item now has to name a device that NetBox has in the same hall. Racks with a design
+  load need a Location too.
+- A rack with no design load counted as 0 kW, which could hide an overload. It now blocks from the
+  energisation level on, as a hall with no recorded capacity already did. A load or capacity of "nan"
+  stops the run.
+- `allow_waivers: "false"`, in quotes, switched waivers on. The setting now has to be true or false.
+
+### Changed
+
+- `load_records` takes the levels as a fourth argument.
+- A hall can have only one row in `hall_gates.csv` and `hall_capacity.csv`. Only the first was used.
+- The README lists the accepted values.
+
 ## [1.1.4] - 2026-12-22
 
 Documentation release: README only. No code or output changed.
