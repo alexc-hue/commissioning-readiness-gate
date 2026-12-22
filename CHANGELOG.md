@@ -4,6 +4,14 @@ All notable changes to this project are recorded here. The format follows
 [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and version numbers
 follow [Semantic Versioning](https://semver.org/).
 
+## [1.1.4] - 2026-12-22
+
+Documentation release: README only. No code or output changed.
+
+### Changed
+
+- The README lists this repo as the one data center practice model, since the second is now archived.
+
 ## [1.1.3] - 2026-12-22
 
 Documentation release: README wording only. No code or output changed.
